@@ -232,4 +232,50 @@ TEST(test3_horses) {
   test_all("horses", horses_sizes, 2);
 }
 
+TEST(seam_carve_one_dimension)
+{
+  Image img;
+  Pixel red = {255, 0, 0};
+  Pixel greenish = {101, 100, 150};
+  Image_init(&img, 5, 1);
+  Image_fill(&img, {100, 100, 150});
+  Image_set_pixel(&img, 0, 4, red);
+  Image_set_pixel(&img, 0, 1, greenish);
+  seam_carve(&img, 2, 1);
+  ostringstream os;
+  Image_print(&img, os);
+  cout << os.str() << endl;
+  ASSERT_EQUAL(Image_width(&img), 2);
+  ASSERT_EQUAL(Image_height(&img), 1);
+}
+TEST(seam_carve_1x1)
+{
+  Image img;
+  Pixel greenish = {101, 100, 150};
+  Image_init(&img, 1, 1);
+  Image_set_pixel(&img, 0, 0, greenish);
+  seam_carve(&img, 1, 1);
+  ostringstream os;
+  Image_print(&img, os);
+  cout << os.str() << endl;
+  ASSERT_EQUAL(Image_width(&img), 1);
+  ASSERT_EQUAL(Image_height(&img), 1);
+  ASSERT_TRUE(Pixel_equal(Image_get_pixel(&img, 0, 0), greenish));
+}
+TEST(seam_carve_2x2)
+{
+  Image img;
+  Pixel red = {255, 0, 0};
+  Pixel greenish = {101, 100, 150};
+  Image_init(&img, 2, 2);
+  Image_fill(&img, greenish);
+  Image_set_pixel(&img, 0, 0, red);
+  seam_carve(&img, 1, 1);
+  ostringstream os;
+  Image_print(&img, os);
+  cout << os.str() << endl;
+  ASSERT_EQUAL(Image_width(&img), 1);
+  ASSERT_EQUAL(Image_height(&img), 1);
+  ASSERT_TRUE(Pixel_equal(Image_get_pixel(&img, 0, 0), greenish));
+}
 TEST_MAIN()

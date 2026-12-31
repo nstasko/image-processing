@@ -62,7 +62,15 @@ resize.exe: resize.cpp Matrix.cpp Image.cpp processing.cpp
 
 clean:
 	rm -rvf *.exe *.out.txt *.out.ppm *.dSYM *.stackdump
-
+# Copy files to CAEN Linux
+sync :
+	rsync \
+  -rtv \
+  --delete \
+  --exclude '.git*' \
+  --filter=':- .gitignore' \
+  ../p2-image-processing/ \
+  nstasko@login-course.engin.umich.edu:p2-image-processing-copy/
 # Run style check tools
 CPD ?= /usr/um/pmd-6.0.1/bin/run.sh cpd
 OCLINT ?= /usr/um/oclint-22.02/bin/oclint
