@@ -2,6 +2,7 @@ Basic Image Processing Algorithm
 Modeled after the shrinking function in this video:
 
 https://www.youtube.com/watch?v=vIFCV2spKtg
+
 Works only with .ppm formats
 
 Usage: 
