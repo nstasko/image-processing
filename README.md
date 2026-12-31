@@ -1,4 +1,5 @@
-Basic Image Processing Algorithm 
+Basic image processing program
+
 Modeled after the shrinking function in this video:
 
 https://www.youtube.com/watch?v=vIFCV2spKtg
